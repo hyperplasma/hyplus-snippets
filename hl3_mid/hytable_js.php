@@ -19,8 +19,34 @@ add_action('wp_footer', function() {
             tables.forEach(table => {
                 if (table.classList.contains('hyplus-excluded-table')) return;
 
-                // 针对 tbody 进行深度处理，确保表头结构不受干扰
-                const rows = table.querySelectorAll('tbody tr');
+                const rows = [];
+                for (const tbody of table.tBodies) {
+                    for (const row of tbody.rows) {
+                        rows.push(row);
+                    }
+                }
+
+                // 先读取所有表头样式，再统一修改单元格，避免读写交错
+                const rightAlignedColumns = [];
+                const headerCells = table.tHead?.rows[0]?.cells;
+                if (headerCells) {
+                    for (let colIndex = 0; colIndex < headerCells.length; colIndex++) {
+                        if (headerCells[colIndex].style.textAlign.trim().toLowerCase() === 'right') {
+                            rightAlignedColumns.push(colIndex);
+                        }
+                    }
+                }
+
+                for (const colIndex of rightAlignedColumns) {
+                    for (const row of rows) {
+                        const cell = row.cells[colIndex];
+                        if (cell && cell.tagName !== 'TH') {
+                            cell.style.setProperty('font-family', 'Monaco, Consolas, monospace', 'important');
+                        }
+                    }
+                }
+
+                // 处理 tbody 行，确保表头结构不受干扰
                 if (rows.length < 2) return; 
 
                 // 获取列数（以第一行为准）
