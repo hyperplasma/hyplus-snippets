@@ -1257,6 +1257,11 @@ table:not(.hyplus-excluded-table) th {
 	background-color: var(--hyplus-bg-container);
 }
 
+/* Lock all table header to be center */
+table:not(.hyplus-excluded-table) th {
+	text-align: center !important;
+}
+
 /* 可选：如果需要调整边框样式
 table:not(.hyplus-excluded-table) tr:first-child th {
 	border-top: 1px solid var(--hyplus-border-color-light3);
