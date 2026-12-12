@@ -1237,8 +1237,8 @@ dl {
 	/* margin: 0; */
 }
 
-/* Table (exclude class="hyplus-excluded-table") */
-table:not(.hyplus-excluded-table) {
+/* Table (exclude class="hyplus-excluded-table") in WP Githuber MD H */
+/* table:not(.hyplus-excluded-table) {
 	display: block;
 	max-width: 100%;
 	overflow-x: auto;
@@ -1246,21 +1246,15 @@ table:not(.hyplus-excluded-table) {
 	overscroll-behavior-x: none;
 	box-sizing: border-box;
 	border: none !important;
-	/* border: 0.5px solid var(--hyplus-border-color-light3); */
-}
+} */
 
 /* 手动为表格添加所需的边框 */
-table:not(.hyplus-excluded-table) td,
+/* table:not(.hyplus-excluded-table) td,
 table:not(.hyplus-excluded-table) th {
 	border: 0.5px solid var(--hyplus-border-color-light3);
 	border-collapse: collapse;
 	background-color: var(--hyplus-bg-container);
-}
-
-/* Lock all table header to be center */
-table:not(.hyplus-excluded-table) th {
-	text-align: center !important;
-}
+} */
 
 /* 可选：如果需要调整边框样式
 table:not(.hyplus-excluded-table) tr:first-child th {
