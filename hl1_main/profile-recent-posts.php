@@ -29,7 +29,7 @@ function hyplus_homepage_2nd_panel_render() {
         </div>
     </div>
     <!-- 日历组件 (Extra) -->
-    <div id="hy-calendar" style="text-align: center; margin-top: 30px">
+    <!-- <div id="hy-calendar" style="text-align: center !important; margin-top: 30px">
         <div style="display: flex; justify-content: center; align-items: center; gap: 1em; margin-bottom: 15px;">
             <button class="hyplus-nav-link" onclick="hyCalendarPrevMonth()" style="padding: 5px 10px; cursor: pointer;">← 上月</button>
             <div id="hy-calendar-title" style="font-weight: 600; min-width: 100px"></div>
@@ -57,7 +57,7 @@ function hyplus_homepage_2nd_panel_render() {
         function hyCalendarPrevMonth() { hyCurrentDate.setMonth(hyCurrentDate.getMonth() - 1); hyCalendarRender(); }
         function hyCalendarNextMonth() { hyCurrentDate.setMonth(hyCurrentDate.getMonth() + 1); hyCalendarRender(); }
         hyCalendarRender();
-    </script>
+    </script> -->
     <div><?php echo do_shortcode('[hyplus_timezone_displayer]'); ?></div>
 </div>
 <?php
