@@ -48,10 +48,10 @@ function hyplus_profile_shortcode_callback() {
         }
         .profile-card,
         .profile-panel {
-            background: var(--hyplus-bg-container);
-            border-radius: 22px;
-            box-shadow: 0 4px 24px var(--hyplus-shadow-light), 0 1.5px 6px var(--hyplus-shadow-light);
-            padding: 36px 28px 32px 28px;
+            /* background: var(--hyplus-bg-container); */
+            /* border-radius: 22px; */
+            /* box-shadow: 0 4px 24px var(--hyplus-shadow-light), 0 1.5px 6px var(--hyplus-shadow-light); */
+            /* padding: 36px 28px 32px 28px; */
             text-align: center;
             display: flex;
             flex-direction: column;
@@ -294,11 +294,11 @@ function hyplus_profile_shortcode_callback() {
         }
 
         /* 日历表格样式 */
-        #hy-calendar-table { width: 100% !important; font-size: 14px; }
+        /* #hy-calendar-table { width: 100% !important; font-size: 14px; }
         #hy-calendar-table th { padding: 8px; border: 1px solid var(--hyplus-border-color-neutral); background-color: var(--hyplus-bg-container); font-weight: 600; }
         #hy-calendar-table td { padding: 8px; height: 30px; }
         #hy-calendar-table td:hover { background: var(--hyplus-bg-button-light); }
-        .hy-today { background: var(--hyplus-bg-button-hover); font-size: 16px; font-weight: 900; }
+        .hy-today { background: var(--hyplus-bg-button-hover); font-size: 16px; font-weight: 900; } */
         
         /* 热门文章列表样式 - 调整margin为文字腾出空间 并居中 */
         .recent-posts-card ul {

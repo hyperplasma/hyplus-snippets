@@ -58,7 +58,6 @@ function hyplus_homepage_2nd_panel_render() {
         function hyCalendarNextMonth() { hyCurrentDate.setMonth(hyCurrentDate.getMonth() + 1); hyCalendarRender(); }
         hyCalendarRender();
     </script> -->
-    <div><?php echo do_shortcode('[hyplus_timezone_displayer]'); ?></div>
 </div>
 <?php
     return ob_get_clean();
