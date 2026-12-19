@@ -176,7 +176,7 @@ function hyplus_user_counter_shortcode() {
     $output = implode( '', array(
         '<div style="text-align:center; margin:20px 0;">',
         sprintf(
-            '<div style="text-align:center; padding:10px 0;"><span>当前是本站第&nbsp;<span style="%1$s">%2$s</span>&nbsp;次会话</span></div>',
+            '<div style="text-align:center; padding:10px 0;"><span>当前是今日第&nbsp;<span style="%1$s">%2$s</span>&nbsp;次会话</span></div>',
             $value_style,
             esc_html( $today )
         ),
