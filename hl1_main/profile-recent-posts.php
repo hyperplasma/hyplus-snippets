@@ -7,13 +7,17 @@
 add_shortcode('hyplus_homepage_2nd_panel_render', 'hyplus_homepage_2nd_panel_render');
 
 function hyplus_homepage_2nd_panel_render() {
+    if (!wp_is_mobile()) {
+        return '';
+    }
+
     ob_start();
 ?>
 <div class="profile-main-row">
     <div class="profile-cards-container">
-        <div class="profile-card" style="text-align: left">
+        <!-- <div class="profile-card" style="text-align: left">
             <div style="font-size: 26px; font-weight: 600; text-align: left">资源分类</div>
-            <?php
+            <//?php
             echo '<ul class="home-categories">';
             wp_list_categories([
                 'show_count' => true,
@@ -22,7 +26,7 @@ function hyplus_homepage_2nd_panel_render() {
             ]);
             echo '</ul>';
             ?>
-        </div>
+        </div> -->
         <div class="profile-card recent-posts-card" style="text-align: left">
             <div style="font-size: 26px; font-weight: 600; text-align: left">热门文章</div>
             <?php echo do_shortcode('[recently_modified_posts posts_per_page=8 show_modified_date=true]'); ?>
