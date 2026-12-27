@@ -1,7 +1,7 @@
 <?php
 /**
  * Name: Hyplus SideInfo
- * Description: 分类/目录切换组件 (Categories & TOC)
+ * Description: 热门博文/目录切换组件 (Popular Posts & TOC)
  * Code type: PHP
  * Shortcode: [hyplus_sideinfo]
  */
@@ -9,34 +9,16 @@
 function hyplus_sideinfo_shortcode() {
     ob_start();
 ?>
-<div class="hyplus-sideinfo" data-current-category-ids="<?php 
-    // 获取当前分类ID（单篇文章或分类页面）
-    $catIds = array();
-    if (is_single()) {
-        $terms = get_the_terms(get_the_ID(), 'category');
-        if ($terms && !is_wp_error($terms)) {
-            $catIds = wp_list_pluck($terms, 'term_id');
-        }
-    } elseif (is_category()) {
-        $catIds = array(get_queried_object_id());
-    }
-    echo esc_attr(implode(',', $catIds));
-?>">
+<div class="hyplus-sideinfo">
     <!-- 切换按钮 -->
     <div style="text-align: center;">
-        <button class="sideinfo-toggle hyplus-nav-link hyplus-unselectable" onclick="toggleSideinfo(this)" hidden aria-label="切换分类和目录">分类</button>
+        <button class="sideinfo-toggle hyplus-nav-link hyplus-unselectable" onclick="toggleSideinfo(this)" hidden aria-label="切换热门博文和目录">热门</button>
     </div>
     
-    <!-- 分类内容 -->
-    <div class="sideinfo-cat" style="padding-top: 1px;">
+    <!-- 热门博文内容 -->
+    <div class="sideinfo-hot" style="padding-top: 1px;">
         <?php
-        echo '<ul class="home-categories">';
-        wp_list_categories([
-            'show_count' => true,
-            'title_li' => '',
-            'hierarchical' => true
-        ]);
-        echo '</ul>';
+        echo do_shortcode('[recently_modified_posts posts_per_page=10 show_modified_date=true]');
         ?>
     </div>
 
@@ -100,21 +82,13 @@ function hyplus_sideinfo_shortcode() {
     transform: translateY(1px) scale(0.98);
 }
 
-.sideinfo-cat,
+.sideinfo-hot,
 .sideinfo-toc {
     width: 100%;
 }
 
 .toc-wrapper {
     width: 100%;
-}
-
-/* 高亮当前所处的分类链接，样式与 hytoc.php 中的 hyplus-toc-active 一致 */
-.home-categories a.sideinfo-cat-active {
-    color: var(--hyplus-primary-link-active);
-}
-.home-categories a.sideinfo-cat-active:hover {
-    color: var(--hyplus-link-hover-color);
 }
 </style>
 
@@ -125,79 +99,13 @@ function checkTocAvailable() {
     return toc && toc.querySelector('ul') !== null;
 }
 
-// 高亮当前所处的分类
-function highlightCurrentCategory() {
-    const sideinfoContainer = document.querySelector('.hyplus-sideinfo');
-    if (!sideinfoContainer) return;
-
-    const catList = sideinfoContainer.querySelector('.home-categories');
-    if (!catList) return;
-
-    // 1. 尝试从数据属性获取当前分类 ID（单篇文章或分类页面）
-    const currentCategoryIds = sideinfoContainer.getAttribute('data-current-category-ids');
-    const catIdSet = new Set();
-    if (currentCategoryIds) {
-        currentCategoryIds.split(',').forEach(function(id) {
-            if (id.trim()) {
-                catIdSet.add(id.trim());
-            }
-        });
-    }
-
-    // 2. 如果通过数据属性找到了分类 ID，使用 ID 匹配；否则使用 URL 匹配
-    const links = catList.querySelectorAll('a');
-    if (catIdSet.size > 0) {
-        // 通过分类 ID 匹配
-        links.forEach(function(link) {
-            const href = link.getAttribute('href');
-            // 从 href 中提取分类 ID，href 格式通常是 /category/slug/ 
-            // 我们可以尝试从 data-term-id 属性获取，或从 href 中提取
-            let isCurrentCat = false;
-            
-            // 检查父元素是否有 id 或其他标记
-            let liElement = link.closest('li');
-            if (liElement) {
-                // WordPress wp_list_categories 生成的 li 有 cat-item cat-item-{id} class
-                const classMatch = liElement.className.match(/cat-item-(\d+)/);
-                if (classMatch && catIdSet.has(classMatch[1])) {
-                    isCurrentCat = true;
-                }
-            }
-            
-            if (isCurrentCat) {
-                link.classList.add('sideinfo-cat-active');
-            } else {
-                link.classList.remove('sideinfo-cat-active');
-            }
-        });
-    } else {
-        // 通过 URL 匹配（分类页面）
-        const currentUrl = window.location.href.split('?')[0]; // 移除查询参数
-        links.forEach(function(link) {
-            const href = link.getAttribute('href');
-            if (href) {
-                const linkUrl = href.split('?')[0]; // 移除查询参数
-                // 比较 URL（去除尾部斜杠，以便形如 /category/tech/ 和 /category/tech 都能匹配）
-                const normalizedCurrent = currentUrl.replace(/\/$/, '');
-                const normalizedLink = linkUrl.replace(/\/$/, '');
-                
-                if (normalizedCurrent === normalizedLink) {
-                    link.classList.add('sideinfo-cat-active');
-                } else {
-                    link.classList.remove('sideinfo-cat-active');
-                }
-            }
-        });
-    }
-}
-
 // 页面加载时初始化状态
 document.addEventListener('DOMContentLoaded', function() {
     const sideinfoContainer = document.querySelector('.hyplus-sideinfo');
     if (!sideinfoContainer) return;
 
     const btn = sideinfoContainer.querySelector('.sideinfo-toggle');
-    const cat = sideinfoContainer.querySelector('.sideinfo-cat');
+    const hot = sideinfoContainer.querySelector('.sideinfo-hot');
     const toc = sideinfoContainer.querySelector('.sideinfo-toc');
     
     // 检查目录是否可用
@@ -205,7 +113,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     if (isTocAvailable) {
         // 目录可用，优先显示目录
-        cat.style.display = 'none';
+        hot.style.display = 'none';
         toc.style.display = 'block';
         btn.textContent = '目录';
         btn.dataset.state = 'toc';
@@ -213,11 +121,11 @@ document.addEventListener('DOMContentLoaded', function() {
         btn.disabled = false;
         btn.setAttribute('aria-disabled', 'false');
     } else {
-        // 目录不可用，显示分类并禁用按钮
-        cat.style.display = 'block';
+        // 目录不可用，显示热门博文并禁用按钮
+        hot.style.display = 'block';
         toc.style.display = 'none';
-        btn.textContent = '分类';
-        btn.dataset.state = 'cat';
+        btn.textContent = '热门';
+        btn.dataset.state = 'hot';
         btn.classList.add('disabled');
         btn.disabled = true;
         btn.setAttribute('aria-disabled', 'true');
@@ -225,30 +133,27 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // 初始化完成，显示按钮
     btn.removeAttribute('hidden');
-    
-    // 高亮当前分类
-    highlightCurrentCategory();
 });
 
 function toggleSideinfo(btn) {
     if (btn.disabled) return; // 如果按钮被禁用，不执行任何操作
 
     const parent = btn.parentNode.parentNode;
-    const cat = parent.querySelector('.sideinfo-cat');
+    const hot = parent.querySelector('.sideinfo-hot');
     const toc = parent.querySelector('.sideinfo-toc');
     
-    if (btn.dataset.state === 'cat') {
+    if (btn.dataset.state === 'hot') {
         // 切换到目录
-        cat.style.display = 'none';
+        hot.style.display = 'none';
         toc.style.display = 'block';
         btn.textContent = '目录';
         btn.dataset.state = 'toc';
     } else {
-        // 切换到分类
-        cat.style.display = 'block';
+        // 切换到热门博文
+        hot.style.display = 'block';
         toc.style.display = 'none';
-        btn.textContent = '分类';
-        btn.dataset.state = 'cat';
+        btn.textContent = '热门';
+        btn.dataset.state = 'hot';
     }
 }
 </script>
