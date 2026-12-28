@@ -85,7 +85,7 @@ function hyplus_get_series_button_specs($post_id) {
     foreach ($series_posts as $index => $series_post) {
         $buttons[] = array(
             'post_id' => $series_post->ID,
-            'label' => 'S',
+            'label' => '𐩓',
             'title' => $series_post->post_title,
             'async' => $index === 0 ? '1' : '0',
             'shortcut_target' => $index === 0,
