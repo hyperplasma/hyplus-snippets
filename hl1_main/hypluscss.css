@@ -1312,8 +1312,22 @@ table:not(.hyplus-excluded-table) tbody:last-child td {
  * HY-Ultimate Buttons
  * all styles from ultimate_buttons.php
  */
-/* 以sideinfo的切换按钮样式为基础作为搜索引擎按钮样式（直接从sideinfo.php取用，因为两个snippet均在任何时候都启用） */
-/* .sideinfo-toggle {
+/* Hyplus SideInfo and Ultimate Buttons */
+.hyplus-sideinfo {
+	width: 100%;
+}
+
+.hyplus-sideinfo .sideinfo-toc,
+.hyplus-sideinfo .toc-wrapper {
+	width: 100%;
+}
+
+.hyplus-sideinfo .sideinfo-toc {
+	word-break: break-all;
+	overflow-wrap: anywhere;
+}
+
+.sideinfo-toggle {
 	padding: 4px 12px;
 	background: var(--hyplus-bg-button-light);
 	color: var(--hyplus-text-nav-link);
@@ -1325,22 +1339,10 @@ table:not(.hyplus-excluded-table) tbody:last-child td {
 	transition: background 0.18s cubic-bezier(0.4,0,0.2,1), color 0.18s cubic-bezier(0.4,0,0.2,1), box-shadow 0.18s cubic-bezier(0.4,0,0.2,1), transform 0.18s cubic-bezier(0.4,0,0.2,1);
 	outline: none;
 	cursor: pointer;
-} */
+}
 
-/* .sideinfo-toggle.disabled {
-	background: #f0f0f0 !important;
-	color: #999 !important;
-	border-color: #ddd !important;
-	box-shadow: none !important;
-	cursor: default !important;
-	transform: none !important;
-	pointer-events: none;
-	margin-bottom: 12px;
-	user-select: none;
-} */
-
-.sideinfo-toggle:hover,
-.sideinfo-toggle:focus {
+.sideinfo-toggle:not(.disabled):hover,
+.sideinfo-toggle:not(.disabled):focus {
 	background: var(--hyplus-bg-button-hover);
 	color: var(--hyplus-text-nav-link-hover);
 	border-color: var(--hyplus-border-color-light2);
@@ -1349,7 +1351,7 @@ table:not(.hyplus-excluded-table) tbody:last-child td {
 	z-index: 2;
 }
 
-.sideinfo-toggle:active {
+.sideinfo-toggle:not(.disabled):active {
 	background: var(--hyplus-bg-button-active);
 	color: var(--hyplus-text-nav-link-hover);
 	box-shadow: 0 1px 4px 0 var(--hyplus-shadow-nav-text);

@@ -83,8 +83,7 @@
 				<button type="button" class="sideinfo-toggle engine-btn" data-engine="baidu">Baidu</button>
 				<button type="button" class="sideinfo-toggle engine-btn" data-engine="google">Google</button>
 				<button type="button" class="sideinfo-toggle engine-btn" data-engine="bing">Bing</button>
-				<button type="button" class="sideinfo-toggle engine-btn" data-engine="scholar">谷歌学术</button>
-				<button type="button" class="sideinfo-toggle engine-btn" data-engine="github">GitHub仓库</button>
+				<button type="button" class="sideinfo-toggle engine-btn" data-engine="github">GitHub</button>
 			</div>
 		</div>
 		<div class="directory-toc-content hyplus-unselectable" id="tocSection">
@@ -126,11 +125,11 @@
 				<div class="language-selector" id="navButtonsRadioGroup" style="margin-top: 12px;">
 					<div class="config-item">
 						<input type="radio" id="navButtonsLeftRadio" name="navButtonsPosition" value="left">
-						<label for="navButtonsLeftRadio">导航按钮群在左、系列按钮群在右</label>
+						<label for="navButtonsLeftRadio">导航按钮群位于左侧</label>
 					</div>
 					<div class="config-item">
 						<input type="radio" id="navButtonsRightRadio" name="navButtonsPosition" value="right">
-						<label for="navButtonsRightRadio">导航按钮群在右、系列按钮群在左</label>
+						<label for="navButtonsRightRadio">导航按钮群位于右侧</label>
 					</div>
 				</div>
 
@@ -947,13 +946,8 @@
 				url: 'https://www.google.com/search?q={q}',
 				homepage: 'https://www.google.com'
 			},
-			scholar: {
-				name: '谷歌学术',
-				url: 'https://scholar.google.com/scholar?q={q}',
-				homepage: 'https://scholar.google.com'
-			},
 			github: {
-				name: 'GitHub仓库',
+				name: 'GitHub',
 				url: 'https://github.com/search?q={q}',
 				homepage: 'https://github.com/hyperplasma'
 			}
