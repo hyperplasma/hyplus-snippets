@@ -8,9 +8,9 @@
 <!-- HyButton按钮群 -->
 <div id="hybuttonContainer" class="hybutton-container">
     <div id="scrollToTopButton" class="hybutton" title="返回顶部（⌘↑）">⇧</div>
-    <div id="navButton" class="hybutton" onclick="navOnClickFunc()" title="UB中心面板（⌥S）">✤</div>
     <!-- 系列按钮群（仅在博文页面显示，由 meta_enhancer.php 动态生成） -->
     <div id="seriesButtonContainer" class="series-button-container"></div>
+    <div id="navButton" class="hybutton" onclick="navOnClickFunc()" title="UB中心面板（⌥S）">✤</div>
     <div id="goBackButton" class="hybutton" title="返回上一页（⌘←）">❮</div>
     <div id="goForwardButton" class="hybutton" title="前往下一页（⌘→）">❯</div>
     <div id="refreshButton" class="hybutton" title="刷新页面（⌘R）">↻</div>
@@ -272,7 +272,7 @@
 			<div class="shortcuts-container">
 				<div class="shortcuts-column">
 					<div class="shortcut-item">
-						显示/隐藏导航框
+						显示/隐藏中心面板
 						<span class="shortcut-key">⌥S</span>
 					</div>
 					<div class="shortcut-item">
