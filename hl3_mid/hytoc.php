@@ -609,10 +609,9 @@ function hyplus_output_toc_scripts() {
             preprocessAllHeaders();
             var validHeaders = cachedValidHeaders;
             if (validHeaders.length === 0) {
-                if (mode === 'ub' && emptyMsg === 'true') {
+                if ((mode === 'ub' || mode === 'widget') && emptyMsg === 'true') {
                     if (tocHeader) tocHeader.style.display = 'block';
-                    var style = 'margin-top:20px;text-align:center;color:gray;font-style:italic;font-size:1.25em;';
-                    tocContent.innerHTML = '<div class="hyplus-toc-empty hyplus-unselectable" style="' + style + '">当前无可用目录</div>';
+                    tocContent.innerHTML = '<div class="hyplus-toc-empty hynav-bottom-message hyplus-unselectable">Observe and Hyplusify!</div>';
                     if (tocSection) tocSection.style.display = 'block';
                 } else {
                     if (tocHeader) tocHeader.style.display = 'none';
