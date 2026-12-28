@@ -1523,7 +1523,7 @@ body.nav-buttons-left #refreshButton {
 /* 系列按钮群容器 */
 .series-button-container {
 	position: fixed;
-	bottom: 100px;
+	bottom: 400px;
 	z-index: 119;
 	display: flex;
 	flex-direction: column;
@@ -1543,13 +1543,13 @@ body.nav-buttons-left #refreshButton {
 }
 
 body.nav-buttons-left .series-button-container {
-	right: 0;
-	left: auto;
+	left: 0;
+	right: auto;
 }
 
 body:not(.nav-buttons-left) .series-button-container {
-	left: 0;
-	right: auto;
+	right: 0;
+	left: auto;
 }
 
 /* 系列按钮通用样式 */
@@ -1577,32 +1577,31 @@ body:not(.nav-buttons-left) .series-button-container {
 	display: block;
 }
 
-/* 系列按钮右侧布局圆角（当 HyButton 在右侧时，系列按钮在左侧） */
+/* 系列按钮与 HyButton 同侧，顶部和底部圆角保持一致 */
 body:not(.nav-buttons-left) .series-button:only-child {
-	border-radius: 0 8px 8px 0;
+	border-radius: 8px 0 0 8px;
 }
 body:not(.nav-buttons-left) .series-button:first-child:not(:last-child) {
-	border-radius: 0 8px 0 0;
+	border-radius: 8px 0 0 0;
 }
 body:not(.nav-buttons-left) .series-button:not(:first-child):not(:last-child) {
 	border-radius: 0;
 }
 body:not(.nav-buttons-left) .series-button:last-child:not(:first-child) {
-	border-radius: 0 0 8px 0;
+	border-radius: 0 0 0 8px;
 }
 
-/* 系列按钮左侧布局圆角（当 HyButton 在左侧时，系列按钮在右侧） */
 body.nav-buttons-left .series-button:only-child {
-	border-radius: 8px 0 0 8px;
+	border-radius: 0 8px 8px 0;
 }
 body.nav-buttons-left .series-button:first-child:not(:last-child) {
-	border-radius: 8px 0 0 0;
+	border-radius: 0 8px 0 0;
 }
 body.nav-buttons-left .series-button:not(:first-child):not(:last-child) {
 	border-radius: 0;
 }
 body.nav-buttons-left .series-button:last-child:not(:first-child) {
-	border-radius: 0 0 0 8px;
+	border-radius: 0 0 8px 0;
 }
 
 /* 系列按钮悬停效果 */

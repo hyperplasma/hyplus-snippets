@@ -431,7 +431,7 @@
 			if (btn) btn.style.display = display;
 		});
 		if (seriesButtonContainer) {
-			seriesButtonContainer.style.display = display;
+			seriesButtonContainer.style.display = isVisible ? '' : 'none';
 		}
 	}
 
