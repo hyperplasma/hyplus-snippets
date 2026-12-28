@@ -218,6 +218,16 @@ document.addEventListener('DOMContentLoaded', function() {
         // 阻止默认的链接跳转行为
         event.preventDefault();
 
+        const popup = document.getElementById('hysnip-popup-wrapper');
+        if (
+            triggerElement.classList.contains('series-button') &&
+            popup?.classList.contains('active') &&
+            popup.getAttribute('data-active-post-id') === postId
+        ) {
+            closeSnippetPopup();
+            return;
+        }
+
         // 打开弹出框
         openSnippetPopup(postId, permalink, customTitle || '', editLink, nonce);
     });
@@ -357,17 +367,29 @@ document.addEventListener('DOMContentLoaded', function() {
         const popup = getSnippetPopup();
         popup.classList.remove('active');
         popup.removeAttribute('data-active-post-id');
+        currentPostId = null;
     }
 
     // 获取弹出框实例以便绑定事件
     function setupPopupEvents() {
         const popup = getSnippetPopup();
         
-        // 点击弹窗外关闭
-        popup.addEventListener('click', function(e) {
-            if (e.target === popup) {
-                closeSnippetPopup();
+        // 点击弹窗外关闭，同时让点击继续作用于页面内容
+        document.addEventListener('click', function(e) {
+            if (!popup.classList.contains('active') || !(e.target instanceof Element)) {
+                return;
             }
+
+            const content = popup.querySelector('.hysnip-popup-content');
+            if (content && content.contains(e.target)) {
+                return;
+            }
+
+            if (e.target.closest('.hysnip-trigger')) {
+                return;
+            }
+
+            closeSnippetPopup();
         });
 
         // ESC键关闭弹窗

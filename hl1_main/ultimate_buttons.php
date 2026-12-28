@@ -9,13 +9,12 @@
 <div id="hybuttonContainer" class="hybutton-container">
     <div id="scrollToTopButton" class="hybutton" title="返回顶部（⌘↑）">⇧</div>
     <div id="navButton" class="hybutton" onclick="navOnClickFunc()" title="UB中心面板（⌥S）">✤</div>
+    <!-- 系列按钮群（仅在博文页面显示，由 meta_enhancer.php 动态生成） -->
+    <div id="seriesButtonContainer" class="series-button-container"></div>
     <div id="goBackButton" class="hybutton" title="返回上一页（⌘←）">❮</div>
     <div id="goForwardButton" class="hybutton" title="前往下一页（⌘→）">❯</div>
     <div id="refreshButton" class="hybutton" title="刷新页面（⌘R）">↻</div>
 </div>
-
-<!-- 系列按钮群（仅在博文页面显示，由 meta_enhancer.php 动态生成） -->
-<div id="seriesButtonContainer" class="series-button-container"></div>
 
 <!-- 导航弹出框 -->
 <div id="navContainer">
@@ -431,7 +430,7 @@
 			if (btn) btn.style.display = display;
 		});
 		if (seriesButtonContainer) {
-			seriesButtonContainer.style.display = isVisible ? '' : 'none';
+			seriesButtonContainer.style.visibility = isVisible ? '' : 'hidden';
 		}
 	}
 

@@ -1520,100 +1520,36 @@ body.nav-buttons-left #refreshButton {
 	pointer-events: auto;
 }
 
-/* 系列按钮群容器 */
+/* 系列按钮作为 HyButton 按钮群中的一项参与布局 */
 .series-button-container {
-	position: fixed;
-	bottom: 400px;
-	z-index: 119;
-	display: flex;
-	flex-direction: column;
-	align-items: stretch;
-	gap: 0;
-	width: 30px;
-	box-shadow: 0 2px 6px 1px rgba(102, 139, 139, 0.45);
-	border-radius: 8px;
+	display: contents;
 }
 
-/* 如果容器为空（没有系列按钮），则彻底隐藏，避免留下阴影或占位 */
+/* 空容器不参与布局 */
 .series-button-container:empty {
-    display: none;
-    box-shadow: none;
-    width: 0;
-    pointer-events: none;
+	display: none;
 }
 
-body.nav-buttons-left .series-button-container {
-	left: 0;
-	right: auto;
-}
-
-body:not(.nav-buttons-left) .series-button-container {
-	right: 0;
-	left: auto;
-}
-
-/* 系列按钮通用样式 */
+/* 系列按钮沿用 HyButton 样式，仅使用独立的红橙色 */
 .series-button {
-	position: relative;
-	width: 30px;
-	height: 50px;
 	color: white !important;
-	text-align: center;
-	line-height: 50px;
-	cursor: pointer;
-	font-family: Arial, sans-serif;
-	font-weight: bold;
-	transition: transform 0.2s ease, background-color 0.5s ease;
-	-webkit-user-select: none;
-	-moz-user-select: none;
-	-ms-user-select: none;
-	user-select: none;
-	border: none;
-	margin: 0;
-	flex-shrink: 0;
-	background-color: var(--hyplus-btn-back-bg) !important;
+	background-color: rgb(232, 106, 55) !important;
 	font-size: 16px;
+	font-weight: bold;
 	text-decoration: none;
 	display: block;
-}
-
-/* 系列按钮与 HyButton 同侧，顶部和底部圆角保持一致 */
-body:not(.nav-buttons-left) .series-button:only-child {
-	border-radius: 8px 0 0 8px;
-}
-body:not(.nav-buttons-left) .series-button:first-child:not(:last-child) {
-	border-radius: 8px 0 0 0;
-}
-body:not(.nav-buttons-left) .series-button:not(:first-child):not(:last-child) {
-	border-radius: 0;
-}
-body:not(.nav-buttons-left) .series-button:last-child:not(:first-child) {
-	border-radius: 0 0 0 8px;
-}
-
-body.nav-buttons-left .series-button:only-child {
-	border-radius: 0 8px 8px 0;
-}
-body.nav-buttons-left .series-button:first-child:not(:last-child) {
-	border-radius: 0 8px 0 0;
-}
-body.nav-buttons-left .series-button:not(:first-child):not(:last-child) {
-	border-radius: 0;
-}
-body.nav-buttons-left .series-button:last-child:not(:first-child) {
-	border-radius: 0 0 8px 0;
 }
 
 /* 系列按钮悬停效果 */
 .series-button:hover {
 	transform: scale(1.05);
-	background-color: var(--hyplus-btn-back-hover) !important;
+	background-color: rgb(245, 127, 74) !important;
 	color: white !important;
 }
 
 .series-button:active {
 	transform: scale(1.00);
-	background-color: var(--hyplus-btn-back-active) !important;
+	background-color: rgb(203, 82, 38) !important;
 	color: white !important;
 }
 
@@ -2228,7 +2164,7 @@ body.sidebar-left .content-area {
 
 .hysnip-popup-wrapper.active {
 	display: flex;
-	pointer-events: auto;
+	pointer-events: none;
 }
 
 .hysnip-popup-content {

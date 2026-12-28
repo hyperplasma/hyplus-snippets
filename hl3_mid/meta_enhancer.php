@@ -218,7 +218,7 @@ function hyplus_render_series_buttons_container() {
                     const link = document.createElement('a');
                     link.href = btn.href;
                     link.target = '_blank';
-                    link.className = 'series-button hysnip-trigger';
+                    link.className = 'hybutton series-button hysnip-trigger';
                     link.textContent = btn.label;
                     link.title = btn.shortcut_target ? (btn.title + '（⌥A）') : btn.title;
                     link.setAttribute('data-post-id', btn.post_id);
