@@ -611,7 +611,7 @@ function hyplus_output_toc_scripts() {
             if (validHeaders.length === 0) {
                 if ((mode === 'ub' || mode === 'widget') && emptyMsg === 'true') {
                     if (tocHeader) tocHeader.style.display = 'block';
-                    tocContent.innerHTML = '<div class="hyplus-toc-empty hynav-bottom-message hyplus-unselectable">Observe and Hyplusify!</div>';
+                    tocContent.innerHTML = '<div class="hyplus-toc-empty hynav-bottom-message hyplus-unselectable">Observe &amp; Hyplusify!</div>';
                     if (tocSection) tocSection.style.display = 'block';
                 } else {
                     if (tocHeader) tocHeader.style.display = 'none';
